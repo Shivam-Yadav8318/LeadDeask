@@ -1,0 +1,95 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-label-row label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+.field-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.field-led.led-idle {
+  background: var(--border-glow);
+}
+.field-led.led-error {
+  background: var(--signal-red);
+  box-shadow: 0 0 6px 1px rgba(255, 95, 109, 0.6);
+}
+.field-led.led-valid {
+  background: var(--signal-green);
+  box-shadow: 0 0 6px 1px rgba(74, 222, 154, 0.6);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  background: var(--bg-void);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  padding: 13px 14px;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  box-shadow: var(--shadow-inset);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa4b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-tertiary);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--signal-amber);
+  box-shadow: var(--shadow-inset), 0 0 0 3px rgba(255, 159, 74, 0.14);
+}
+
+.field-footer {
+  min-height: 16px;
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--signal-red);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}

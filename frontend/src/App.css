@@ -1,0 +1,18 @@
+.app-shell {
+  min-height: 100vh;
+  position: relative;
+}
+
+.app-main {
+  margin-left: var(--rail-collapsed);
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  .app-main {
+    margin-left: 0;
+    margin-top: 64px;
+  }
+}
